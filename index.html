@@ -260,10 +260,9 @@
 
   <section class="stats">
     <div class="stat clickable" id="statContrib" role="button" tabindex="0" title="Manage contributions" style="--accent:#4f46e5"><div class="label">Contributions</div><div class="value" id="contribValue">&#8377;23,000</div><div class="hint" id="contribHint">Collected &#8377;11,000 · Bonus &#8377;3,000</div></div>
-    <div class="stat clickable" id="statExp" role="button" tabindex="0" title="Show expenses" style="--accent:#e11d48"><div class="label">Expenses</div><div class="value">&#8377;21,500</div><div class="hint">9 items</div></div>
+    <div class="stat clickable" id="statExp" role="button" tabindex="0" title="Show expenses" style="--accent:#e11d48"><div class="label">Expenses</div><div class="value">&#8377;22,200</div><div class="hint">13 items</div></div>
     <div class="stat" style="--accent:#16a34a"><div class="label">Balance left</div><div class="value" id="balValue">&#8377;620</div><div class="hint" id="balHint">Incl. bonus &#8377;1,620</div></div>
     <div class="stat" style="--accent:#0ea5e9"><div class="label">Participants</div><div class="value" id="partCount">18</div><div class="hint" id="partHint">Motton 9 &middot; Chicken 7 &middot; Veg 2</div></div>
-    <div class="stat" style="--accent:#f59e0b"><div class="label">Advance given</div><div class="value">&#8377;1,000</div><div class="hint">Gadi</div></div>
   </section>
 
   <div class="grid">
@@ -429,23 +428,20 @@
     <table>
       <thead><tr><th>Item</th><th class="num">Amount (&#8377;)</th></tr></thead>
       <tbody>
-        <tr><td>Grocery</td><td class="num">4,000</td></tr>
-        <tr><td>Pindi</td><td class="num">1,500</td></tr>
-        <tr><td>Vegetable</td><td class="num">1,300</td></tr>
+        <tr><td>Grocery</td><td class="num">2,900</td></tr>
+        <tr><td>Pindi</td><td class="num">1,150</td></tr>
+        <tr><td>Vegetable</td><td class="num">1,230</td></tr>
         <tr><td>Gadi</td><td class="num">8,500</td></tr>
-        <tr><td>Broiler Chicken</td><td class="num">1,000</td></tr>
-        <tr><td>Color Bird</td><td class="num">1,300</td></tr>
-        <tr><td>Motton</td><td class="num">2,500</td></tr>
-        <tr><td>Breakfast</td><td class="num">1,000</td></tr>
+        <tr><td>Broiler Chicken</td><td class="num">880</td></tr>
+        <tr><td>Color Bird</td><td class="num">1,440</td></tr>
+        <tr><td>Motton</td><td class="num">2,800</td></tr>
+        <tr><td>Breakfast</td><td class="num">700</td></tr>
         <tr><td>Cake (Mamta)</td><td class="num">400</td></tr>
-        <tr class="total"><td>Total</td><td class="num">21,500</td></tr>
-      </tbody>
-    </table>
-    <h3>Advance</h3>
-    <table>
-      <thead><tr><th>Item</th><th class="num">Amount (&#8377;)</th></tr></thead>
-      <tbody>
-        <tr><td>Gadi</td><td class="num">1,000</td></tr>
+        <tr><td>Parking</td><td class="num">300</td></tr>
+        <tr><td>Evening snack</td><td class="num">400</td></tr>
+        <tr><td>Gas</td><td class="num">500</td></tr>
+        <tr><td>Extra</td><td class="num">1,000</td></tr>
+        <tr class="total"><td>Total</td><td class="num">22,200</td></tr>
       </tbody>
     </table>
   </div>
@@ -482,9 +478,9 @@
 </div>
 
 <script>
-  const expenseLabels = ['Grocery','Pindi','Vegetable','Gadi','Broiler Chicken','Color Bird','Motton','Breakfast','Cake (Mamta)'];
-  const expenseValues = [4000,1500,1300,8500,1000,1300,2500,1000,400];
-  const palette = ['#4f46e5','#16a34a','#f59e0b','#e11d48','#9333ea','#0ea5e9','#db2777','#64748b','#14b8a6'];
+  const expenseLabels = ['Grocery','Pindi','Vegetable','Gadi','Broiler Chicken','Color Bird','Motton','Breakfast','Cake (Mamta)','Parking','Evening snack','Gas','Extra'];
+  const expenseValues = [2900,1150,1230,8500,880,1440,2800,700,400,300,400,500,1000];
+  const palette = ['#4f46e5','#16a34a','#f59e0b','#e11d48','#9333ea','#0ea5e9','#db2777','#64748b','#14b8a6','#f43f5e','#84cc16','#a855f7','#fb923c'];
 
   Chart.defaults.font.family = '"Segoe UI", system-ui, Arial, sans-serif';
   Chart.defaults.color = getComputedStyle(document.body).color;
@@ -600,9 +596,9 @@
     document.getElementById('cPaid').textContent = inr(paidSum);
     document.getElementById('cExtra').textContent = inr(extraSum);
     document.getElementById('contribValue').textContent = inr(baseSum);
-    document.getElementById('contribHint').textContent = `Collected ${inr(collectedSum)} · Bonus ${inr(bonusSum)}`;
+    document.getElementById('contribHint').textContent = `Collected ${inr(collectedSum)} · Bonus ${inr(bonusSum)} · Kamal ${inr(-1000)}`;
     document.getElementById('balValue').textContent = inr(balance);
-    document.getElementById('balHint').textContent = `Incl. bonus ${inr(balanceWithBonus)}`;
+    document.getElementById('balHint').textContent = `Incl. bonus ${inr(balanceWithBonus)} · Excl. Kamal ₹2,500`;
   }
 
   refreshContributions();
